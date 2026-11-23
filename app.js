@@ -60,20 +60,24 @@
   const UI_FONT = `font-family="Geist, -apple-system, 'Helvetica Neue', Arial, sans-serif"`;
   const CAM_FONT = `font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"`;
   const YELLOW = "#ffc20f";
-  const BRACKETS = [[21,339,85,403,"tl"],[880,339,943,403,"tr"],[21,740,85,803,"bl"],[880,740,943,803,"br"],
-                    [274,467,297,490,"tl"],[465,467,488,490,"tr"],[274,637,297,661,"bl"],[465,637,488,661,"br"]]
-    .map(([x0, y0, x1, y1, c]) => {
-      const w = x1 - x0 + 1, h = y1 - y0 + 1, hy = c[0] === "t" ? y0 + 1 : y1 - 6, vx = c[1] === "l" ? x0 : x1 - 5;
-      return `<rect x="${x0}" y="${hy}" width="${w}" height="6"/><rect x="${vx}" y="${y0}" width="6" height="${h}"/>`;
-    }).join("");
-  // "1 → 0.5" lens badge (Internalization)
+  const bracket = ([x0, y0, x1, y1, c]) => {
+    const w = x1 - x0 + 1, h = y1 - y0 + 1, hy = c[0] === "t" ? y0 + 1 : y1 - 6, vx = c[1] === "l" ? x0 : x1 - 5;
+    return `<rect x="${x0}" y="${hy}" width="${w}" height="6"/><rect x="${vx}" y="${y0}" width="6" height="${h}"/>`;
+  };
+  // face-detection box (inner): always on, each corner moves with the zoom so it stays on her face;
+  // camera frame (outer): only appears once the shot has widened to the whole table
+  const BRACKETS_FRAME = [[21,339,85,403,"tl"],[880,339,943,403,"tr"],[21,740,85,803,"bl"],[880,740,943,803,"br"]].map(bracket).join("");
+  const BRACKETS_FACE = [[274,467,297,490,"tl"],[465,467,488,490,"tr"],[274,637,297,661,"bl"],[465,637,488,661,"br"]]
+    .map(b => `<g class="fc fc-${b[4]}">${bracket(b)}</g>`).join("");
+  // "1 → 0.5" lens badge (Internalization). The yellow ring marks the current lens:
+  // 1× while zoomed in on her face, 0.5× once the frame widens (styled in CSS)
   const ZOOM_BADGE = `
     <rect x="343" y="1490" width="279" height="112" rx="56" fill="#000" fill-opacity=".56"/>
-    <circle cx="405" cy="1545.5" r="39" fill="#fff" fill-opacity=".13"/>
-    <text x="401" y="1559" text-anchor="middle" font-size="39" font-weight="300" fill="#fff" ${UI_FONT}>1</text>
+    <circle class="lens lens-1" cx="405" cy="1545.5" r="38.5" stroke-width="2.2"/>
+    <text class="lens-t lens-1" x="401" y="1559" text-anchor="middle" font-size="39" font-weight="300" ${UI_FONT}>1</text>
     <path d="M464 1545.5h37M492 1537l9.5 8.5-9.5 8.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="562.5" cy="1545.5" r="38.5" fill="#fff" fill-opacity=".06" stroke="#f0bf2c" stroke-width="2.2"/>
-    <text x="562.5" y="1559" text-anchor="middle" font-size="38" font-weight="300" fill="#f0bf2c" ${UI_FONT}>0.5</text>`;
+    <circle class="lens lens-05" cx="562.5" cy="1545.5" r="38.5" stroke-width="2.2"/>
+    <text class="lens-t lens-05" x="562.5" y="1559" text-anchor="middle" font-size="38" font-weight="300" ${UI_FONT}>0.5</text>`;
   // phone camera chrome (Initiation): top bar + sliders, shutter, thumbnail, flip
   const SLIDERS = [["55", "CONTROL", 60, 214, 137.5], ["25", "VISIBILITY", 280, 436, 357.5], ["30", "EFFORT", 507, 664, 586], ["64", "INVOLVEMENT", 749, 905, 827.5]];
   const CAMERA = p => `
@@ -106,7 +110,7 @@
   const uiLayer = inner => `<svg class="ui" viewBox="0 0 966 1718" preserveAspectRatio="none" aria-hidden="true">${inner}</svg>`;
   /* Hover clips: each card's still IS its clip's first frame, so image > video > image swaps are invisible. */
   const UI = {
-    "before-relevance": { base: "assets/phase0-f1.jpg", video: "assets/phase0-hover-v3.mp4" },
+    "before-relevance": { base: "assets/phase0-f2.jpg", video: "assets/phase0-hover-v4.mp4" },
     relevance:          { base: "assets/phase1-f1.jpg", video: "assets/phase1-hover-v3.mp4" },
     initiation: {            // camera chrome stays put; only the viewfinder zooms and plays the clip
       origin: "50% 42%",
@@ -117,9 +121,9 @@
       base: "assets/phase3-v7-f2.jpg",
       video: "assets/phase3-hover-v2.mp4"
     },
-    internalization: {       // focus brackets + lens badge stay put over the clean picture / clip
-      base: "assets/phase4-f1.jpg", video: "assets/phase4-hover-v3.mp4",
-      over: () => uiLayer(`<g fill="#fff">${BRACKETS}</g>${ZOOM_BADGE}`)
+    internalization: {       // starts zoomed in on her face; hover (or opening the phase) widens to the whole table.
+      base: "assets/phase4-f1.jpg", video: "assets/phase4-hover-v3.mp4",   // camera UI stays put on top
+      over: () => uiLayer(`<g class="frame-box" fill="#fff">${BRACKETS_FRAME}</g><g fill="#fff">${BRACKETS_FACE}</g>${ZOOM_BADGE}`)
     },
     evolution:          { base: "assets/phase5-f2.jpg", video: "assets/phase5-hover-v4.mp4" }
   };

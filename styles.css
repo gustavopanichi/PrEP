@@ -150,6 +150,41 @@ html.locked .gate {
   transition: opacity .4s ease;
 }
 .hover-video.is-on { opacity: 1; transition: none; }
+
+/* Internalization — "the frame of my life is widening": the card starts close on her face (2.6×, face
+   centred) and widens to the whole table on hover; once the phase is open it stays wide.
+   Picture and clip share the zoom; the camera UI stays put, and its lens badge follows (1× → 0.5×). */
+#phase-internalization { --zoom: translate(-52.4%, -41.3%) scale(2.6); --zoom-ease: cubic-bezier(.65, 0, .35, 1); }
+#phase-internalization .art { transform-origin: 0 0; transform: var(--zoom); transition: transform 1.3s var(--zoom-ease); }
+#phase-internalization .hover-video { transition: transform 1.3s var(--zoom-ease), opacity .4s ease; }
+#phase-internalization .hover-video.is-on { transition: transform 1.3s var(--zoom-ease), opacity 0s; }
+#phase-internalization .frame-box { opacity: 0; transition: opacity .25s; }
+/* face box corners: zoomed-in positions (= where her face sits at 2.6×); they glide back with the zoom */
+#phase-internalization .fc { transition: transform 1.3s var(--zoom-ease); }
+#phase-internalization .fc-tl { transform: translate(-67.78px, 37.67px); }
+#phase-internalization .fc-tr { transform: translate(274.62px, 37.67px); }
+#phase-internalization .fc-bl { transform: translate(-67.78px, 348.07px); }
+#phase-internalization .fc-br { transform: translate(274.62px, 348.07px); }
+#phase-internalization .lens { fill: #fff; fill-opacity: .13; stroke: #f0bf2c; stroke-opacity: 0; transition: fill-opacity .35s .35s, stroke-opacity .35s .35s; }
+#phase-internalization .lens-t { fill: #fff; transition: fill .35s .35s; }
+#phase-internalization .lens.lens-1 { fill-opacity: .06; stroke-opacity: 1; }          /* zoomed in: 1× lens */
+#phase-internalization .lens-t.lens-1 { fill: #f0bf2c; }
+#phase-internalization.is-active { --zoom: none; }
+#phase-internalization.is-active .frame-box { opacity: 1; transition: opacity .4s .9s; }
+#phase-internalization.is-active .fc { transform: none; }
+#phase-internalization.is-active .lens.lens-1 { fill-opacity: .13; stroke-opacity: 0; }  /* wide: 0.5× lens */
+#phase-internalization.is-active .lens-t.lens-1 { fill: #fff; }
+#phase-internalization.is-active .lens.lens-05 { fill-opacity: .06; stroke-opacity: 1; }
+#phase-internalization.is-active .lens-t.lens-05 { fill: #f0bf2c; }
+@media (hover: hover) {
+  #phase-internalization:hover { --zoom: none; }
+  #phase-internalization:hover .frame-box { opacity: 1; transition: opacity .4s .9s; }
+  #phase-internalization:hover .fc { transform: none; }
+  #phase-internalization:hover .lens.lens-1 { fill-opacity: .13; stroke-opacity: 0; }
+  #phase-internalization:hover .lens-t.lens-1 { fill: #fff; }
+  #phase-internalization:hover .lens.lens-05 { fill-opacity: .06; stroke-opacity: 1; }
+  #phase-internalization:hover .lens-t.lens-05 { fill: #f0bf2c; }
+}
 .ui { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 .phase__summary { grid-column: 1; grid-row: 2; width: var(--colw); min-height: var(--sumh, auto); padding: .9em .5em .4em; display: flex; flex-direction: column; transition: opacity .2s; }
