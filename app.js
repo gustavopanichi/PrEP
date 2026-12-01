@@ -172,9 +172,9 @@
       <div class="phase__media" style="--img:url('${p.img}')"><div class="stage">${art(p)}</div></div>
       <div class="phase__summary">
         ${tag(p, true)}
-        ${p.focus ? `<p class="phase__focus">${p.focus}</p>` : ""}
         <h2 class="phase__heading${p.tone ? " tone-" + p.tone : ""}" tabindex="-1">${p.heading}</h2>
         <p class="phase__text">${p.summary}</p>
+        ${p.focus ? `<p class="phase__focus">${p.focus}</p>` : ""}
       </div>
       <button class="phase__close" aria-label="Close ${p.label} and show all phases">
         <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
