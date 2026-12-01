@@ -8,15 +8,15 @@
   --blue: #3b8de6;
   --red: #b62a20;
   /* audience colour coding (matches the Action Report): pink = Black cis women, blue = broader audience, red = HCPs */
-  --pink: #af3b6f;
-  --pink-deep: #93305d;               /* quote text */
-  --pink-tint: rgba(175, 59, 111, .085);
+  --pink: #c42e83;
+  --pink-deep: #a3236b;               /* quote text */
+  --pink-tint: rgba(196, 46, 131, .08);
   --line: rgba(18, 40, 88, 0.18);
   --soft: rgba(18, 40, 88, 0.06);
   --muted: rgba(18, 40, 88, 0.7);
   --gap: clamp(8px, 0.9vw, 16px);
   --pad: clamp(16px, 2.6vw, 48px);
-  --header-h: clamp(50px, 6.6vh, 68px);
+  --header-h: clamp(44px, 5.4vh, 56px);
   --sliver: 60px;
   --jpb: 40px;
   /* the one motion on the page: card expansion */
@@ -82,7 +82,14 @@ html.locked .gate {
 .site-header { flex: none; }
 .rule { height: var(--header-h); display: flex; align-items: center; gap: clamp(20px, 5vw, 96px); position: relative; }
 .rule::after { content: ""; position: absolute; left: var(--pad); right: var(--pad); bottom: 0; height: 1px; background: rgba(18, 40, 88, .14); }
-.logo img { height: clamp(24px, 3.4vh, 36px); width: auto; }
+.logo img { height: clamp(22px, 2.9vh, 30px); width: auto; }
+/* logo + site title */
+.brand { display: flex; align-items: center; gap: clamp(12px, 1.2vw, 20px); flex: none; }
+.site-title {
+  display: flex; align-items: center; height: 1.6em; padding-left: clamp(12px, 1.2vw, 20px); border-left: 1px solid rgba(18, 40, 88, .2);
+  color: var(--ink); text-decoration: none; white-space: nowrap; font-weight: 500; font-size: clamp(14px, 1.1vw, 18px); letter-spacing: -0.005em;
+}
+.site-title span { color: var(--blue); margin-left: .28em; }
 .nav { display: flex; gap: clamp(16px, 3vw, 56px); height: 100%; }
 .nav a {
   position: relative; display: flex; align-items: center; height: 100%;
@@ -99,19 +106,19 @@ html.locked .gate {
 .view[hidden] { display: none; }
 .col { display: flex; flex-direction: column; min-height: 0; height: 100%; }
 
-/* ---------- Hero: one-line headline, one-line subhead ---------- */
-.hero { flex: none; padding: clamp(12px, 3vh, 40px) 0 clamp(12px, 2.6vh, 30px); }
+/* ---------- Hero: the subhead is the main heading (the site title lives in the header) ---------- */
+.hero { flex: none; padding: clamp(10px, 2.4vh, 30px) 0 clamp(10px, 2.2vh, 26px); }
 .hero h1 {
-  margin: 0; font-weight: 200; line-height: 1; letter-spacing: -0.015em; white-space: nowrap;
-  font-size: clamp(30px, min(4.6vw, 8.5vh), 84px);
+  margin: 0; font-weight: 300; line-height: 1.14; letter-spacing: -0.012em;
+  font-size: clamp(22px, min(2.6vw, 4.6vh), 44px);
 }
 .hero h1 span { color: var(--blue); }
+.hero-kicker { display: none; }
 .lede { margin: clamp(6px, 1.3vh, 14px) 0 0; white-space: nowrap; text-shadow: 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 18px var(--bg), 0 0 26px var(--bg); font-size: clamp(12px, min(1.26vw, 2.4vh), 20px); line-height: 1.4; }
 .lede strong { font-weight: 700; }
 .hero .intro {
-  margin: clamp(8px, 1.5vh, 16px) 0 0; max-width: min(74%, 70em); color: rgba(18, 40, 88, .86);
+  margin: clamp(8px, 1.5vh, 16px) 0 0; color: rgba(18, 40, 88, .86);
   font-size: clamp(12px, min(1.02vw, 1.95vh), 15.5px); line-height: 1.5;
-  text-shadow: 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 18px var(--bg);
 }
 .key { display: flex; flex-wrap: wrap; gap: .4em 1.6em; margin: clamp(8px, 1.4vh, 14px) 0 0; padding: 0; list-style: none; font-size: clamp(11.5px, min(.9vw, 1.7vh), 13.5px); font-weight: 600; }
 .key li { display: flex; align-items: center; gap: .55em; }
@@ -345,7 +352,7 @@ html.locked .gate {
   border-color: var(--ink); box-shadow: 0 18px 36px -22px rgba(18, 40, 88, .7);
 }
 .ta-card { --ta-pink: var(--pink); --ta-red: var(--red); }
-.ta-card:hover { --ta-pink: #f3a6c9; --ta-red: #ff9d92; }
+.ta-card:hover { --ta-pink: #f7a3d0; --ta-red: #ff9d92; }
 .ta-card.tone-bcw, .ta-card.tone-bcw:hover { --ta-accent: var(--ta-pink); }
 .ta-card.tone-hcp, .ta-card.tone-hcp:hover { --ta-accent: var(--ta-red); }
 .ta-card li.bcw::marker { color: var(--ta-pink); }
@@ -387,11 +394,14 @@ html.locked .gate {
   .nav-long { display: none; }                /* phones: "Journey · Takeaways · Learning Areas" + report icon */
   .nav .nav-dl > span { display: none; }      /* report link is icon-only on phones (it keeps its aria-label) */
   .logo img { height: 22px; }
+  .site-title { display: none; }
+  .hero-kicker { display: block; margin: 0 0 .45em; font-size: 13px; font-weight: 600; }
+  .hero-kicker span { color: var(--blue); }
   .nav .nav-dl svg { width: 1.35em; height: 1.35em; }
   .hero .intro { max-width: none; font-size: 12.5px; line-height: 1.45; }
   .key { font-size: 11.5px; gap: .3em 1.1em; }
   .nav a { text-shadow: 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 18px var(--bg); }   /* legible over the hero art */
-  .hero h1 { font-size: 7.4vw; }
+  .hero h1 { font-size: 20px; line-height: 1.2; }
   .lede { white-space: normal; font-size: 13px; }
 
   .journey { flex-direction: column; padding-top: 2px; align-items: stretch; }
