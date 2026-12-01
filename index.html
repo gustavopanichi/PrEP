@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=57">
+<link rel="stylesheet" href="styles.css?v=62">
 <script>
   /* Password gate: lock before first paint unless this browser already unlocked */
   (function () {
@@ -46,6 +46,9 @@
         <a href="#journey" data-nav="journey"><span class="nav-long">The&nbsp;</span>Journey</a>
         <a href="#takeaways" data-nav="takeaways"><span class="nav-long">Key&nbsp;</span>Takeaways</a>
         <a href="#learning" data-nav="learning"><span class="nav-long">Priority&nbsp;</span>Learning Areas</a>
+        <a class="nav-dl" href="assets/PrEP-Empathy-Journey-Action-Report.pdf" download="PrEP Empathy Journey – Action Report.pdf" aria-label="Download the full Action Report (PDF)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg><span><span class="nav-long">Full&nbsp;Action&nbsp;</span>Report</span>
+        </a>
       </nav>
     </div>
   </header>
@@ -57,10 +60,14 @@
         <div class="hero">
           <h1>The PrEP <span>Empathy Journey</span></h1>
           <p class="lede">A closer look at the moments, motivations, and barriers that shape people’s evolving relationship with PrEP.</p>
+          <p class="intro">The PrEP Empathy Journey draws on the experiences of Black cis women, Black MSM, Latino MSM, and White MSM, alongside perspectives from healthcare providers. We bring this journey to life through the lens of a Black cis woman to deepen our understanding of this priority audience. As we follow her story, we highlight where experiences converge and where they diverge across audiences.</p>
+          <ul class="key" aria-label="Colour key">
+            <li class="key-broad">Broader audience perspectives</li>
+            <li class="key-bcw">Black cis women’s perspectives</li>
+            <li class="key-hcp">HCP perspectives</li>
+          </ul>
         </div>
-        <div class="journey" id="journey">
-          <div class="group" aria-hidden="true"><span>RELEVANCE</span></div>
-        </div>
+        <div class="journey" id="journey"></div>
       </div>
     </section>
 
@@ -77,8 +84,8 @@
   </main>
 </div>
 
-<script src="content.js?v=57"></script>
-<script src="app.js?v=57"></script>
+<script src="content.js?v=62"></script>
+<script src="app.js?v=62"></script>
 <script>
   /* Password gate: compare the SHA-256 of the entry with the stored hash */
   (function () {

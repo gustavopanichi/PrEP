@@ -7,6 +7,8 @@
 window.PHASES = [
   {
     id: "before-relevance",
+    focus: "Particularly relevant to Black cis women",   // pink label under the phase title
+    tone: "bcw",                                           // headline in the Black cis women accent
     num: null,
     label: "Before Relevance",
     img: "assets/phase0-v8.jpg",
@@ -20,7 +22,7 @@ window.PHASES = [
     ],
     insights: [
       {
-        title: "PrEP can be visible without feeling personally relevant.",
+        title: "PrEP can be visible without feeling personally relevant.", tone: "bcw",
         body: [
           "For many Black cis women, PrEP’s strongest associations are with gay men, rather than with their own health, relationships, or everyday lives. When the people and experiences represented in PrEP communications don't resemble their own, women may never reach the point of asking whether protection could benefit them."
         ],
@@ -31,7 +33,7 @@ window.PHASES = [
         ]
       },
       {
-        title: "Even curiosity about PrEP can feel like something I need to keep private.",
+        title: "Even curiosity about PrEP can feel like something I need to keep private.", tone: "bcw",
         body: [
           "For some women, PrEP carries assumptions about sexual behavior, infidelity, and the state of their relationships. Simply asking questions can feel revealing, inviting others to draw conclusions about their lives. Exploring PrEP privately allows women to consider whether it might be right for them without having to explain or defend their curiosity."
         ],
@@ -42,7 +44,7 @@ window.PHASES = [
         ]
       },
       {
-        title: "HCP hesitation can reinforce the idea that PrEP isn’t for me.",
+        title: "HCP hesitation can reinforce the idea that PrEP isn’t for me.", tone: "bcw",
         body: [
           "Women may encounter healthcare providers regularly without PrEP entering the conversation. In primary care and OB/GYN settings, limited familiarity and assumptions about who needs PrEP can leave it unmentioned. Even HCPs who are familiar with PrEP describe tiptoeing around the conversation with women, anticipating sensitivities around relationships, trust, and infidelity."
         ],
@@ -63,24 +65,24 @@ window.PHASES = [
     summary:
       "Something changes how I see my life and how I want to care for myself. Maybe it's a change in relationship status, a health milestone, or a new sense of what matters to me. I begin to recognize that PrEP could have a place in my story, for reasons that are my own.",
     happening: [
-      ["Experiencing a life change", "A relationship shift, health milestone, or new priority prompts her to reconsider how she cares for herself."],
-      ["Reassessing protection", "She begins thinking about what it means to take responsibility for her own health, independent of a partner's choices."],
-      ["Recognizing PrEP as an option", "Through a healthcare conversation or other exposure, she begins to see PrEP as something that could fit into her life."]
+      ["Experiencing a life change", "A relationship shift, health milestone, or new priority prompts someone to reconsider how they care for themselves."],
+      ["Reassessing protection", "They begin thinking about what it means to take responsibility for their own health, independent of a partner’s choices."],
+      ["Recognizing PrEP as an option", "Through a healthcare conversation or other exposure, they begin to see PrEP as something that could fit into their life."]
     ],
     insights: [
       {
         title: "Risk isn't the only route to PrEP.",
         body: [
-          "Relevance begins when something changes the status quo. Sometimes that change is an HIV or STI scare, relationship uncertainty, or a heightened sense of vulnerability. But for many women, PrEP becomes relevant through a broader reassessment of their health, priorities, or future."
+          "Relevance begins when something changes the status quo. Sometimes that change is an HIV or STI scare, relationship uncertainty, or a heightened sense of vulnerability. But PrEP can also become relevant through a desire for greater sexual freedom, a broader reassessment of health, or a shift in personal priorities."
         ],
         blocks: [
           { t: "quote", kind: "patient", label: "In her words…", items: [{ q: "I had some bouts with high cholesterol, high blood pressure, and it felt like I was just on this path to know my health status, get healthy as I’m moving into the next phase of life. PrEP was just another step in taking care of myself, in my health regimen.", attr: "Black cis woman, oral PrEP" }] },
           { t: "note", label: "Where experiences diverge", text: "For some MSM, PrEP relevance is closely tied to sex, dating, freedom, and community. For Black women in this research, a broader health or life reset was a particularly salient route into consideration." },
-          { t: "gilead", text: "Meet women at moments when they're already reconsidering how they care for themselves. Health milestones, relationship changes, and life transitions can create openings for PrEP without requiring HIV vulnerability to be the starting point." }
+          { t: "gilead", text: "Meet people at moments when they’re already reconsidering how they care for themselves. Health milestones, relationship changes, and life transitions can create openings for PrEP without requiring HIV vulnerability to be the starting point." }
         ]
       },
       {
-        title: "Protection can be an expression of independence.",
+        title: "Protection can be an expression of independence.", tone: "bcw",
         body: [
           "For some Black women, taking PrEP means taking responsibility for what they can control, regardless of what another person discloses, promises, or chooses to do. This is a meaningful form of agency: choosing protection for themselves without depending on a partner's actions."
         ],
@@ -91,7 +93,7 @@ window.PHASES = [
         ]
       },
       {
-        title: "The most effective invitation doesn't require someone to see herself as 'at risk.'",
+        title: "The most effective invitation doesn't require someone to see herself as 'at risk.'", tone: "bcw",
         body: [
           "A woman may want to protect her health without identifying with the language or imagery of HIV risk. When PrEP is introduced as an ordinary option within preventive care, she has room to consider it without feeling labeled or judged."
         ],
@@ -112,10 +114,10 @@ window.PHASES = [
     summary:
       "Now that PrEP feels relevant, I’m figuring out what works for me. How much control, effort, and involvement do I want? The choices I see and conversations I have shape what feels possible.",
     happening: [
-      ["Exploring PrEP options", "She learns about different modalities through conversations with her HCP, with how those options are presented shaping what she considers."],
-      ["Weighing what works for her", "She considers how different options would fit into her life, including demands on her time, routine, privacy, and involvement with healthcare."],
-      ["Navigating access", "Insurance requirements, pharmacy processes, and other logistical barriers may influence which modality she ultimately starts."],
-      ["Getting started", "She completes necessary testing, coordinates prescriptions or appointments, and begins her chosen PrEP regimen."]
+      ["Exploring PrEP options", "They learn about different modalities through conversations with their HCP, with how those options are presented shaping what they consider."],
+      ["Weighing what works for them", "They consider how different options would fit into their life, including demands on their time, routine, privacy, and involvement with healthcare."],
+      ["Navigating access", "Insurance requirements, pharmacy processes, and other logistical barriers may influence which modality they ultimately start."],
+      ["Getting started", "They complete necessary testing, coordinate prescriptions or appointments, and begin their chosen PrEP regimen."]
     ],
     insights: [
       {
@@ -160,10 +162,10 @@ window.PHASES = [
     summary:
       "As PrEP becomes part of my life, I learn what it actually asks of me. I find a rhythm that works, and with experience, I begin to feel more confident that I can count on my protection. The cognitive noise fades, and I start to feel more present.",
     happening: [
-      ["Adjusting to PrEP", "She experiences what her chosen modality requires in practice, from daily medication to scheduled injections, and learns how it fits into her life."],
-      ["Building a routine", "She establishes ways to stay on track with medication, appointments, testing, and other ongoing care requirements."],
-      ["Developing confidence", "Through experience, she begins to trust her protection and feels less need to think about PrEP constantly."],
-      ["Staying connected to care", "She maintains contact with her healthcare team, whether through regular visits, testing, or less frequent check-ins, depending on her modality."]
+      ["Adjusting to PrEP", "They experience what their chosen modality requires in practice, from daily medication to scheduled injections, and learn how it fits into their life."],
+      ["Building a routine", "They establish ways to stay on track with medication, appointments, testing, and other ongoing care requirements."],
+      ["Developing confidence", "Through experience, they begin to trust their protection and feel less need to think about PrEP constantly."],
+      ["Staying connected to care", "They maintain contact with their healthcare team, whether through regular visits, testing, or less frequent check-ins, depending on their modality."]
     ],
     insights: [
       {
@@ -182,7 +184,7 @@ window.PHASES = [
         ]
       },
       {
-        title: "For women, learning to trust PrEP means proof that it will really show up.",
+        title: "For women, learning to trust PrEP means proof that it will really show up.", tone: "bcw",
         body: [
           "For Black cis women, PrEP offers an especially meaningful form of security: something they can rely on regardless of what another person says or does. When personifying PrEP, women often imagined someone dependable “in their corner”: mature, consistent, reliable, and always there when needed. Notably, these descriptions were often in contrast with how they described their romantic relationships."
         ],
@@ -220,10 +222,10 @@ window.PHASES = [
     summary:
       "As protection becomes something I can depend on, it takes up less space in my mind. The attention once occupied by worry and uncertainty becomes available for intimacy, connection, spontaneity, and everything else in my life.",
     happening: [
-      ["Thinking about PrEP less", "As protection becomes familiar and dependable, she spends less time worrying about HIV or mentally calculating risk."],
-      ["Experiencing greater freedom", "She feels more present in intimate moments and may become more comfortable exploring relationships, intimacy, and new experiences."],
-      ["Deciding what to share", "She determines whether, when, and with whom to discuss her PrEP use, including whether to involve a partner."],
-      ["Making protection her own", "PrEP takes on personal meaning, whether as a source of independence, security, self-expression, or connection to a broader community."]
+      ["Thinking about PrEP less", "As protection becomes familiar and dependable, they spend less time worrying about HIV or mentally calculating risk."],
+      ["Experiencing greater freedom", "They feel more present in intimate moments and may become more comfortable exploring relationships, intimacy, and new experiences."],
+      ["Deciding what to share", "They determine whether, when, and with whom to discuss their PrEP use, including whether to involve a partner."],
+      ["Making protection their own", "PrEP takes on personal meaning, whether as a source of independence, security, self-expression, or connection to a broader community."]
     ],
     insights: [
       {
@@ -256,7 +258,7 @@ window.PHASES = [
         ]
       },
       {
-        title: "Protection can remain deeply personal, even within a relationship.",
+        title: "Protection can remain deeply personal, even within a relationship.", tone: "bcw",
         body: [
           "For some women, PrEP remains a private decision, even after it becomes part of their everyday lives.",
           "They may choose not to discuss it with partners because doing so could introduce unwanted questions about fidelity, trust, or the relationship itself. Privacy can preserve a woman's ownership of a health decision she has made for herself."
@@ -289,9 +291,9 @@ window.PHASES = [
     summary:
       "Life doesn’t stand still. PrEP becomes the backdrop to new experiences, adventures, relationships, and responsibilities. New chapters can alter what I need from protection, and over time, I can consider and reevaluate how PrEP fits within my picture.",
     happening: [
-      ["Experiencing new life circumstances", "Changes in work, relationships, family responsibilities, or other priorities may alter what she needs from protection."],
-      ["Reevaluating modality fit", "She considers whether her current PrEP option still works for her, potentially exploring alternatives with her HCP."],
-      ["Pausing or returning to PrEP", "She may stop taking PrEP as her circumstances change, then reconsider protection when her needs shift again."]
+      ["Experiencing new life circumstances", "Changes in work, relationships, family responsibilities, or other priorities may alter what they need from protection."],
+      ["Reevaluating modality fit", "They consider whether their current PrEP option still works for them, potentially exploring alternatives with their HCP."],
+      ["Pausing or returning to PrEP", "They may stop taking PrEP as their circumstances change, then reconsider protection when their needs shift again."]
     ],
     insights: [
       {
@@ -337,16 +339,16 @@ window.PHASES = [
 window.TAKEAWAYS = {
   title: "Cross-Journey Opportunities",
   intro: [
-    "Across the journey, we see PrEP move from something that feels outside my world to something I recognize, choose, and make my own. As I learn to depend on PrEP, protection can occupy less of my attention and give me more room for the people, experiences, and possibilities that matter. As my life changes, my relationship with PrEP can change too.",
+    "Across the journey, PrEP can move from something that feels outside a person’s world to something they recognize, choose, and make their own. As people learn to depend on PrEP, protection can occupy less of their attention and give them more room for the people, experiences, and possibilities that matter. As their lives change, their relationship with PrEP can change too.",
     "Gilead has opportunities to help people see themselves in PrEP, make protection their own, and keep it working for the lives they’re actually living."
   ],
   heading: "Designing for the moments that matter across the PrEP journey",
   items: [
-    { phase: "before-relevance", title: "Make PrEP easier to see, explore, and ask about.", bullets: [
+    { phase: "before-relevance", tone: "bcw", title: "Make PrEP easier to see, explore, and ask about.", bullets: [
       "Make Black cis women unmistakably visible in the PrEP category as main characters, not extras, without relying on a risk narrative to explain their relevance.",
       "Create private, low-pressure pathways to explore PrEP through telehealth and routine, judgment-free HCP conversations."
     ] },
-    { phase: "relevance", title: "Meet women at moments of self-reassessment.", bullets: [
+    { phase: "relevance", pink: [1], title: "Meet people at moments of self-reassessment.", bullets: [
       "Introduce PrEP within broader health milestones, relationship transitions, and life resets.",
       "Expand the invitation beyond risk to self-care, independence, and protecting the lives women have built."
     ] },
@@ -358,7 +360,7 @@ window.TAKEAWAYS = {
       "Help scientific confidence become emotional reassurance through clear guidance and supportive early experiences.",
       "Use lighter-touch care, including telehealth, to preserve HCP visibility and confidence while protecting patient freedom."
     ] },
-    { phase: "internalization", title: "Make what protection gives back part of its value.", bullets: [
+    { phase: "internalization", pink: [1], title: "Make what protection gives back part of its value.", bullets: [
       "Show how dependable protection creates room for presence, intimacy, pleasure, and self-expression.",
       "Preserve women’s ownership of protection through discreet, flexible ongoing support."
     ] },
@@ -374,12 +376,12 @@ window.LEARNING = {
   title: "Priority Learning Areas",
   intro: "And our priority learning areas also came into sharper focus across the journey.",
   areas: [
-    { icon: "person", label: "Black cis women", lead: "For Black cis women, the biggest opportunity lies in changing where the PrEP story begins.", bullets: [
+    { icon: "person", tone: "bcw", label: "Black cis women", lead: "For Black cis women, the biggest opportunity lies in changing where the PrEP story begins.", bullets: [
       ["Relevance can bypass risk.", "PrEP becomes relevant through self-care, autonomy, and changing life priorities without needing to see herself through the lens of vulnerability."],
       ["HCP caution can keep PrEP feeling out of reach.", "HCPs can be more tentative introducing PrEP with women, precisely when a more routine, permission-giving conversation helps women recognize its relevance."],
       ["Dependability creates independence.", "The more she can depend on PrEP, the less she has to depend on what someone else says or does — preserving her health, future, and ability to be there for what matters to her."]
     ] },
-    { icon: "stethoscope", label: "HCPs", lead: "HCPs can expand or constrain what feels possible for patients.", bullets: [
+    { icon: "stethoscope", tone: "hcp", label: "HCPs", lead: "HCPs can expand or constrain what feels possible for patients.", bullets: [
       ["What patients value about Yeztugo can be exactly what worries HCPs.", "For patients, six months of distance can mean freedom; for HCPs, the same distance means less visibility and risk of falling out of care."],
       ["The best PrEP conversations inspire patient candor.", "HCPs don’t “tiptoe”: they normalize sexual health questions, remove judgement, and introduce PrEP matter-of-factly, creating permission for patients to say what they actually need."],
       ["Access barriers don’t have to materialize to influence choice.", "Anticipated challenges with coverage, approvals, or pharmacy coordination can shape which modalities providers feel comfortable pursuing, before the barrier is even encountered."]

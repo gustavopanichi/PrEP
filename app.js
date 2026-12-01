@@ -18,9 +18,11 @@
     // one block per quote, so the column balancer can move them independently;
     // only the first carries the label (and lead), the rest read as its continuation
     const fig = it => `<figure>${it.intro ? `<p class="intro">${it.intro}</p>` : ""}<blockquote>“${it.q}”</blockquote>${it.attr ? `<figcaption>${it.attr}</figcaption>` : ""}</figure>`;
-    const head = `<span class="label">${b.label}</span>${b.text ? `<p class="lead">${b.text}</p>` : ""}`;
+    const bcw = it => b.kind === "patient" && /^Black cis wom[ae]n/i.test(it.attr || "");
+    const label = `<span class="label${b.items.length && b.items.every(bcw) ? " bcw" : ""}">${b.label}</span>`;
+    const head = `${label}${b.text ? `<p class="lead">${b.text}</p>` : ""}`;
     if (!b.items.length) return `<div class="quote ${b.kind}">${head}</div>`;
-    return b.items.map((it, k) => `<div class="quote ${b.kind}${k ? " cont" : ""}">${k ? `<span class="label">${b.label}</span>` : head}${fig(it)}</div>`).join("");
+    return b.items.map((it, k) => `<div class="quote ${b.kind}${bcw(it) ? " bcw" : ""}${k ? " cont" : ""}">${k ? label : head}${fig(it)}</div>`).join("");
   }
   function deep(p) {
     const pid = k => `p-${p.id}-${k}`;
@@ -36,7 +38,7 @@
       const quotes = ins.blocks.filter(b => b.t === "quote");
       const side = ins.blocks.filter(b => b.t !== "quote");
       return `<section class="panel" role="tabpanel" id="${pid(k + 1)}" aria-labelledby="t-${p.id}-${k + 1}">
-        <div class="ins-eyebrow">Human insight ${pad(k + 1)}</div>
+        <div class="ins-eyebrow${ins.tone ? " tone-" + ins.tone : ""}">Human insight ${pad(k + 1)}</div>
         <h3 class="ins-title">${ins.title}</h3>
         <div class="ins-grid">
           <div class="ins-main">${ins.body.map(t => `<p class="ins-body">${t}</p>`).join("")}${quotes.map(block).join("")}</div>
@@ -170,7 +172,8 @@
       <div class="phase__media" style="--img:url('${p.img}')"><div class="stage">${art(p)}</div></div>
       <div class="phase__summary">
         ${tag(p, true)}
-        <h2 class="phase__heading" tabindex="-1">${p.heading}</h2>
+        ${p.focus ? `<p class="phase__focus">${p.focus}</p>` : ""}
+        <h2 class="phase__heading${p.tone ? " tone-" + p.tone : ""}" tabindex="-1">${p.heading}</h2>
         <p class="phase__text">${p.summary}</p>
       </div>
       <button class="phase__close" aria-label="Close ${p.label} and show all phases">
@@ -369,11 +372,11 @@
     <h2 class="ta-heading">${T.heading}</h2>
     <div class="ta-grid">${T.items.map(it => {
       const p = P.find(x => x.id === it.phase);
-      return `<article class="ta-card">
+      return `<article class="ta-card${it.tone ? " tone-" + it.tone : ""}">
         <div class="inner">
           ${tag(p, false)}
           <h3>${it.title}</h3>
-          <ul>${it.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+          <ul>${it.bullets.map((b, k) => `<li${(it.pink || []).includes(k) ? ' class="bcw"' : ""}>${b}</li>`).join("")}</ul>
           <button class="go" data-phase="${p.id}">See the phase ${arrowR}</button>
         </div>
       </article>`;
@@ -396,7 +399,7 @@
       <h1>${l1} <span>${l2}</span></h1>
       <p class="pl-intro">${L.intro}</p>
     </div>
-    <div class="ta-grid pl-grid">${L.areas.map(a => `<article class="ta-card pl-card">
+    <div class="ta-grid pl-grid">${L.areas.map(a => `<article class="ta-card pl-card${a.tone ? " tone-" + a.tone : ""}">
         <div class="inner">
           <div class="tag pl-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[a.icon]}</svg>${a.label}</div>
           <h3>${a.lead}</h3>

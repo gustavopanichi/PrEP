@@ -7,6 +7,10 @@
   --ink: #122858;
   --blue: #3b8de6;
   --red: #b62a20;
+  /* audience colour coding (matches the Action Report): pink = Black cis women, blue = broader audience, red = HCPs */
+  --pink: #af3b6f;
+  --pink-deep: #93305d;               /* quote text */
+  --pink-tint: rgba(175, 59, 111, .085);
   --line: rgba(18, 40, 88, 0.18);
   --soft: rgba(18, 40, 88, 0.06);
   --muted: rgba(18, 40, 88, 0.7);
@@ -84,6 +88,9 @@ html.locked .gate {
   position: relative; display: flex; align-items: center; height: 100%;
   color: var(--ink); text-decoration: none; font-weight: 500; font-size: clamp(13px, .95vw, 16px); white-space: nowrap;
 }
+.nav .nav-dl { gap: .45em; color: var(--blue); }
+.nav .nav-dl svg { width: 1.15em; height: 1.15em; flex: none; }
+.nav .nav-dl:hover { color: var(--ink); }
 .nav a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 3px; border-radius: 2px; background: var(--red); }
 
 /* ---------- Views ---------- */
@@ -101,6 +108,21 @@ html.locked .gate {
 .hero h1 span { color: var(--blue); }
 .lede { margin: clamp(6px, 1.3vh, 14px) 0 0; white-space: nowrap; text-shadow: 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 18px var(--bg), 0 0 26px var(--bg); font-size: clamp(12px, min(1.26vw, 2.4vh), 20px); line-height: 1.4; }
 .lede strong { font-weight: 700; }
+.hero .intro {
+  margin: clamp(8px, 1.5vh, 16px) 0 0; max-width: min(74%, 70em); color: rgba(18, 40, 88, .86);
+  font-size: clamp(12px, min(1.02vw, 1.95vh), 15.5px); line-height: 1.5;
+  text-shadow: 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 18px var(--bg);
+}
+.key { display: flex; flex-wrap: wrap; gap: .4em 1.6em; margin: clamp(8px, 1.4vh, 14px) 0 0; padding: 0; list-style: none; font-size: clamp(11.5px, min(.9vw, 1.7vh), 13.5px); font-weight: 600; }
+.key li { display: flex; align-items: center; gap: .55em; }
+.key li::before { content: ""; width: .95em; height: .95em; border-radius: 50%; background: var(--key, var(--blue)); }
+.key-bcw { --key: var(--pink); }
+.key-hcp { --key: var(--red); }
+/* audience accents */
+.phase__focus { margin: .5em 0 0; font-size: .74em; font-weight: 600; line-height: 1.25; color: var(--pink); }
+.phase__heading.tone-bcw { color: var(--pink); }
+.ins-eyebrow.tone-bcw { color: var(--pink); }
+.label.bcw { color: var(--pink); }
 
 /* ---------- Journey row ---------- */
 .journey {
@@ -110,17 +132,6 @@ html.locked .gate {
      9:16 illustration plus the text under it fits the available height */
   --colw: 200px; font-size: 14px;
 }
-.group {
-  position: absolute; z-index: 5; pointer-events: none; top: 0; left: calc(var(--rowoff, 0px) - 10px); bottom: calc(var(--jpb) - 18px);
-  width: calc(2 * (var(--colw) + 16px) + var(--gap) + 20px);
-  border: 2px solid var(--ink); border-radius: 22px; transition: opacity .25s;
-}
-.group span {
-  position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 50%);
-  background: var(--ink); color: #fff; border-radius: 99px; padding: .4em 1.15em;
-  font-size: .76em; font-weight: 700; line-height: 1.2; white-space: nowrap;   /* same size as the cards' "01 RELEVANCE" label */
-}
-.journey.has-active .group { opacity: 0; }
 
 /* ---------- Phase card ----------
    Cards fill the row. The illustration is always 9:16 at the card's width. */
@@ -293,6 +304,8 @@ html.locked .gate {
 .quote .intro { margin: 0 0 .35em; font-size: .86em; color: var(--muted); line-height: 1.45; }
 .quote blockquote { margin: 0; font-size: 1.1em; line-height: 1.4; color: #1c5ba3; }
 .quote.hcp blockquote { color: #8e2219; }
+.quote.bcw figure { border-left-color: var(--pink); background: var(--pink-tint); }
+.quote.bcw blockquote { color: var(--pink-deep); }
 .quote figcaption { margin-top: .35em; font-size: .8em; color: var(--muted); }
 .quote figcaption::before { content: "— "; }
 .ins-side > * + * { margin-top: .75em; }
@@ -331,6 +344,11 @@ html.locked .gate {
   --ta-bg: var(--ink); --ta-title: #fff; --ta-body: rgba(255, 255, 255, .8); --ta-accent: #8ec2ff; --ta-badge-ink: var(--ink);
   border-color: var(--ink); box-shadow: 0 18px 36px -22px rgba(18, 40, 88, .7);
 }
+.ta-card { --ta-pink: var(--pink); --ta-red: var(--red); }
+.ta-card:hover { --ta-pink: #f3a6c9; --ta-red: #ff9d92; }
+.ta-card.tone-bcw, .ta-card.tone-bcw:hover { --ta-accent: var(--ta-pink); }
+.ta-card.tone-hcp, .ta-card.tone-hcp:hover { --ta-accent: var(--ta-red); }
+.ta-card li.bcw::marker { color: var(--ta-pink); }
 .ta-card .inner { flex: 1; min-width: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
 .ta-card .tag { color: var(--ta-accent); font-size: .74em; transition: color .3s; }
 .ta-card .tag b { background: var(--ta-accent); color: var(--ta-badge-ink); transition: background .3s, color .3s; }
@@ -363,14 +381,18 @@ html.locked .gate {
    ========================================================================== */
 @media (max-width: 760px) {
   :root { --jpb: 10px; --sliver: 22px; }
-  .rule { gap: 14px; }
-  .nav { gap: 12px; overflow-x: auto; scrollbar-width: none; }
-  .nav a { font-size: 12.5px; }
-  .nav-long { display: none; }                /* phones: "Journey · Takeaways · Learning Areas" */
+  .rule { gap: 12px; }
+  .nav { gap: 9px; overflow-x: auto; scrollbar-width: none; }
+  .nav a { font-size: 12px; }
+  .nav-long { display: none; }                /* phones: "Journey · Takeaways · Learning Areas" + report icon */
+  .nav .nav-dl > span { display: none; }      /* report link is icon-only on phones (it keeps its aria-label) */
+  .logo img { height: 22px; }
+  .nav .nav-dl svg { width: 1.35em; height: 1.35em; }
+  .hero .intro { max-width: none; font-size: 12.5px; line-height: 1.45; }
+  .key { font-size: 11.5px; gap: .3em 1.1em; }
   .nav a { text-shadow: 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 18px var(--bg); }   /* legible over the hero art */
   .hero h1 { font-size: 7.4vw; }
   .lede { white-space: normal; font-size: 13px; }
-  .group { display: none; }
 
   .journey { flex-direction: column; padding-top: 2px; align-items: stretch; }
   .phase, .phase.is-active, .journey.has-active .phase:not(.is-active) { flex: 1 1 0; }
