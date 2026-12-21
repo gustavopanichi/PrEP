@@ -7,8 +7,7 @@
 window.PHASES = [
   {
     id: "before-relevance",
-    focus: "Particularly relevant to Black cis women",   // pink label under the phase title
-    tone: "bcw",                                           // headline in the Black cis women accent
+    focus: "Particularly relevant for Black cis women, Black MSM, and Latino MSM",   // neutral tag under the blurb
     num: null,
     label: "Before Relevance",
     img: "assets/phase0-v8.jpg",
@@ -16,9 +15,9 @@ window.PHASES = [
     summary:
       "PrEP is something I’ve heard of, but it doesn’t feel like something for me. What I’ve seen and heard about it doesn’t reflect my life, my relationships, or how I see myself. Before I can even consider PrEP, I have to recognize that I belong in the picture.",
     happening: [
-      ["Encountering PrEP", "She sees or hears about PrEP, but the people and situations depicted don't reflect her own life."],
-      ["Considering whether to ask", "She may have questions about PrEP but doesn't actively seek out information or bring it up with others."],
-      ["Navigating routine healthcare", "She attends regular healthcare appointments where PrEP isn't discussed or offered."]
+      ["Encountering PrEP", "They see or hear about PrEP, but the people and situations depicted don’t reflect their own lives."],
+      ["Considering whether to ask", "They may have questions about PrEP but don’t actively seek out information or bring it up with others."],
+      ["Navigating routine healthcare", "They attend regular healthcare appointments where PrEP isn’t discussed or offered."]
     ],
     insights: [
       {
@@ -33,14 +32,14 @@ window.PHASES = [
         ]
       },
       {
-        title: "Even curiosity about PrEP can feel like something I need to keep private.", tone: "bcw",
+        title: "Even curiosity about PrEP can feel like something I need to keep private.",
         body: [
-          "For some women, PrEP carries assumptions about sexual behavior, infidelity, and the state of their relationships. Simply asking questions can feel revealing, inviting others to draw conclusions about their lives. Exploring PrEP privately allows women to consider whether it might be right for them without having to explain or defend their curiosity."
+          "For some, PrEP carries assumptions about sexual behavior, sexual identity, and relationships. Simply asking questions can feel revealing, inviting others to draw conclusions about their lives or identities. Exploring PrEP privately allows people to consider whether it might be right for them without having to explain or defend their curiosity."
         ],
         blocks: [
           { t: "quote", kind: "patient", label: "In her words…", items: [{ q: "There’s a judgmental part of it: ‘Why would she need to get on PrEP if she’s not living a certain type of life?’", attr: "Black cis woman, oral PrEP" }] },
-          { t: "note", label: "Where experiences diverge", text: "Latino MSMs also described negotiating the social meaning of PrEP, including religious beliefs and cultural expectations around sexuality. Among Black MSM, questions of trust in healthcare can create another layer of distance. White MSMs were most likely to describe PrEP as an expected and natural choice within their community and for themselves." },
-          { t: "gilead", text: "Create discreet, low-pressure pathways into PrEP exploration. Telehealth can play an important role by allowing women to ask questions, consider options, and connect with care outside the visibility of their social environment." }
+          { t: "note", label: "Where experiences diverge", text: "For Black cis women, curiosity about PrEP can invite assumptions about sexual behavior, infidelity, or the state of their relationships. Among Black and Latino MSM, assumptions about who uses PrEP can also shape how comfortable people feel openly exploring it, particularly when those assumptions don’t align with how they see themselves. Religious beliefs and cultural expectations can further complicate this for Latino MSM, while questions of trust in healthcare can create another layer of distance for Black MSM. White MSM were most likely to describe PrEP as an expected and natural choice within their community and for themselves." },
+          { t: "gilead", text: "Create discreet, low-pressure pathways into PrEP exploration. Telehealth can play an important role by allowing people to ask questions, consider options, and connect with care outside the visibility of their social environment." }
         ]
       },
       {
@@ -65,9 +64,9 @@ window.PHASES = [
     summary:
       "Something changes how I see my life and how I want to care for myself. Maybe it's a change in relationship status, a health milestone, or a new sense of what matters to me. I begin to recognize that PrEP could have a place in my story, for reasons that are my own.",
     happening: [
-      ["Experiencing a life change", "A relationship shift, health milestone, or new priority prompts someone to reconsider how they care for themselves."],
-      ["Reassessing protection", "They begin thinking about what it means to take responsibility for their own health, independent of a partner’s choices."],
-      ["Recognizing PrEP as an option", "Through a healthcare conversation or other exposure, they begin to see PrEP as something that could fit into their life."]
+      ["Experiencing a life change", "A shift in relationships, sexual behaviors, health, or personal priorities prompts someone to reconsider how they care for themselves."],
+      ["Reassessing protection", "They begin to reflect on their existing approaches to sexual health and whether those approaches still meet their needs."],
+      ["Recognizing PrEP as an option", "Through a healthcare conversation, exposure within their community, or other sources of information, they begin to see PrEP as something that could fit into their life."]
     ],
     insights: [
       {
@@ -277,6 +276,20 @@ window.PHASES = [
         blocks: [
           { t: "quote", kind: "patient", label: "In their words…", items: [{ q: "We are taking care of each other by taking care of ourselves.", attr: "White MSM, oral PrEP" }] },
           { t: "gilead", text: "Allow protection to carry multiple meanings. Self-care, independence, community, security, and possibility can coexist without needing to become a single universal promise." }
+        ]
+      },
+      {
+        title: "PrEP can embody different forms of reassurance.",
+        body: [
+          "When asked to personify PrEP, people drew on imagery that revealed the emotional role it plays in their lives. Beyond its functional role in preventing HIV, PrEP can come to embody the strength of a powerful defender or the dependability of someone who has their back."
+        ],
+        blocks: [
+          { t: "quote", kind: "patient", label: "In their words…", items: [
+            { q: "My sister: calm, dependable, quietly looking out for me.", attr: "Black cis woman, oral PrEP" },
+            { q: "A soldier or warrior that follows you everywhere.", attr: "MSM, oral PrEP" }
+          ] },
+          { t: "note", label: "Where experiences diverge", text: "MSM more often imagined PrEP as something standing between them and HIV, drawing on imagery of strength and defense. Black cis women more often imagined someone dependable standing beside them: mature, consistent, and reliable. Notably, these qualities often contrast with how women describe their romantic relationships." },
+          { t: "gilead", text: "Recognize that reassurance can take different forms across audiences. Expand the emotional language of PrEP beyond strength and defense to also convey dependability, consistency, and personal independence." }
         ]
       }
     ]

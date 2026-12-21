@@ -96,7 +96,7 @@
       <text x="${cx}" y="1394" text-anchor="middle" font-size="36" font-weight="700" fill="${YELLOW}" ${CAM_FONT}>${v}</text>
       <rect x="${x0}" y="1407" width="${x1 - x0}" height="9" rx="4.5" fill="#262626"/>
       <rect x="${x0}" y="1407" width="${Math.round((x1 - x0) * v / 100)}" height="9" rx="4.5" fill="${YELLOW}"/>
-      <text x="${cx}" y="1456" text-anchor="middle" font-size="20.5" font-weight="700" fill="#fff" ${CAM_FONT}>${label}</text>`).join("")}
+      <text x="${cx}" y="1456" text-anchor="middle" font-size="24" font-weight="700" fill="#fff" ${CAM_FONT}>${label}</text>`).join("")}
     <clipPath id="cam-thumb"><rect x="53" y="1521" width="135" height="135" rx="11"/></clipPath>
     <g clip-path="url(#cam-thumb)">
       <svg x="53" y="1521" width="135" height="135" viewBox="0 230 941 941" preserveAspectRatio="xMidYMid slice"><image href="${p.img}" width="941" height="1672"/></svg>
@@ -325,6 +325,10 @@
 
     const tabs = $$(".tab", c);
     tabs.forEach((t, j) => { t.setAttribute("aria-selected", j === k); t.tabIndex = j === k ? 0 : -1; });
+    // too many tabs for the row (e.g. five insights): unselected insight tabs show just their number
+    const tl = $(".tablist", c);
+    tl.classList.remove("tight");
+    if (tl.scrollWidth > tl.clientWidth + 1) tl.classList.add("tight");
     tabs[k].scrollIntoView({ block: "nearest", inline: "nearest" });
 
     const last = k === list.length - 1;

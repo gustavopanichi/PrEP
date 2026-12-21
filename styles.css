@@ -87,11 +87,6 @@ html.locked .gate {
 .logo img { height: clamp(19px, 2.45vh, 25.5px); width: auto; }
 /* logo + site title */
 .brand { display: flex; align-items: center; gap: clamp(12px, 1.2vw, 20px); flex: none; }
-.site-title {
-  display: flex; align-items: center; height: 1.6em; padding-left: clamp(12px, 1.2vw, 20px); border-left: 1px solid rgba(18, 40, 88, .2);
-  color: var(--ink); text-decoration: none; white-space: nowrap; font-weight: 500; font-size: clamp(12px, .94vw, 15.3px); letter-spacing: -0.005em;
-}
-.site-title span { color: var(--blue); margin-left: .28em; }
 .nav { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 48px); height: 100%; margin-left: auto; }
 .nav a {
   position: relative; display: flex; align-items: center; height: 100%;
@@ -114,16 +109,17 @@ html.locked .gate {
 /* ---------- Hero: the subhead is the main heading (the site title lives in the header) ---------- */
 .hero { flex: none; padding: clamp(10px, 2.4vh, 30px) 0 clamp(10px, 2.2vh, 26px); }
 .hero h1 {
-  margin: 0; font-weight: 300; line-height: 1.14; letter-spacing: -0.012em;
-  font-size: clamp(22px, min(2.6vw, 4.6vh), 44px);
+  margin: 0; font-weight: 200; line-height: 1; letter-spacing: -0.015em; white-space: nowrap;
+  font-size: clamp(30px, min(4.2vw, 7.6vh), 76px);
 }
 .hero h1 span { color: var(--blue); }
-.hero-kicker { display: none; }
 .lede { margin: clamp(6px, 1.3vh, 14px) 0 0; white-space: nowrap; text-shadow: 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 18px var(--bg), 0 0 26px var(--bg); font-size: clamp(12px, min(1.26vw, 2.4vh), 20px); line-height: 1.4; }
 .lede strong { font-weight: 700; }
 .hero .intro {
   margin: clamp(8px, 1.5vh, 16px) 0 0; color: rgba(18, 40, 88, .86);
-  font-size: clamp(12px, min(1.02vw, 1.95vh), 15.5px); line-height: 1.5;
+  font-size: clamp(11.5px, min(.94vw, 1.8vh), 14.5px); line-height: 1.5;
+}
+.hero .intro strong { font-weight: 600; color: var(--ink);
 }
 .hero-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(28px, 5vw, 96px); align-items: end; }
 .hero-body .intro { max-width: 62em; }
@@ -133,7 +129,7 @@ html.locked .gate {
 .key-bcw { --key: var(--pink); }
 .key-hcp { --key: var(--hcp); }
 /* audience accents */
-.phase__focus { align-self: flex-start; max-width: 100%; margin: .8em 0 0; padding: .3em .75em .33em; border-radius: 1em; background: var(--pink); color: #fff; font-size: .7em; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.phase__focus { align-self: flex-start; max-width: 100%; margin: .8em 0 0; padding: .3em .75em .33em; border-radius: 1em; background: rgba(18, 40, 88, .09); color: rgba(18, 40, 88, .82); font-size: .7em; font-weight: 600; line-height: 1.25; text-wrap: balance; }
 .phase__heading.tone-bcw { color: var(--pink); }
 .ins-eyebrow.tone-bcw { color: var(--pink); }
 .label.bcw { color: var(--pink); }
@@ -213,7 +209,7 @@ html.locked .gate {
 .ui { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 .phase__summary { grid-column: 1; grid-row: 2; width: var(--colw); min-height: var(--sumh, auto); padding: .9em .5em .4em; display: flex; flex-direction: column; transition: opacity .2s; }
-.tag { display: flex; align-items: center; gap: .5em; font-weight: 700; font-size: .76em; line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
+.tag { display: flex; align-items: center; gap: .5em; font-weight: 700; font-size: .86em; line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
 .tag b { display: grid; place-items: center; width: 1.65em; height: 1.65em; border-radius: 50%; background: var(--blue); color: #fff; font-size: .82em; }
 .plus {
   margin-left: auto; flex: none; display: grid; place-items: center; width: 2em; height: 2em; border-radius: 50%;
@@ -240,7 +236,8 @@ html.locked .gate {
 .phase.is-active .phase__hit, .phase.is-active .plus, .phase.is-active .phase__text { display: none; }
 .phase.is-active .phase__media { grid-row: 1 / 3; height: calc(var(--cardh) - 16px); }
 .phase.is-active .phase__summary { grid-column: 2; grid-row: 1; width: auto; min-height: 0; padding: 4px 52px 0 clamp(18px, 2vw, 34px); }
-.phase.is-active .tag { font-size: 12px; }
+.phase.is-active .tag { font-size: 13.5px; }
+.phase.is-active .phase__focus { font-size: 11.5px; margin-top: .6em; }
 .phase.is-active .phase__heading { font-size: clamp(19px, min(1.9vw, 3.4vh), 32px); margin-top: .5em; }
 
 .phase.is-active .phase__deep {
@@ -263,6 +260,9 @@ html.locked .gate {
 .tablist::-webkit-scrollbar { display: none; }
 .tab { border: 0; background: none; cursor: pointer; white-space: nowrap; padding: 6px 13px; border-radius: 99px; font-size: 12.5px; font-weight: 500; color: var(--ink); }
 .tab small { font-weight: 700; margin-right: 5px; opacity: .55; font-size: 1em; }
+.tablist.tight .tab:not([aria-selected="true"]) .lbl { display: none; }
+.tablist.tight .tab:not([aria-selected="true"]) small { margin-right: 0; }
+.tablist.tight .tab { padding-left: 11px; padding-right: 11px; }
 .tab[aria-selected="true"] { background: var(--ink); color: #fff; }
 .tab[aria-selected="true"] small { opacity: .8; }
 .tab:not([aria-selected="true"]):hover { color: var(--blue); }
@@ -401,16 +401,13 @@ html.locked .gate {
   .nav-long { display: none; }                /* phones: "Journey · Takeaways · Learning Areas" + report icon */
   .nav .nav-dl > span { display: none; }      /* report link is icon-only on phones (it keeps its aria-label) */
   .logo img { height: 19px; }
-  .site-title { display: none; }
-  .hero-kicker { display: block; margin: 0 0 .45em; font-size: 13px; font-weight: 600; }
-  .hero-kicker span { color: var(--blue); }
   .nav .nav-dl svg { width: 1.35em; height: 1.35em; }
   .hero .intro { max-width: none; font-size: 12.5px; line-height: 1.45; }
   .hero-body { grid-template-columns: 1fr; gap: 10px; }
   .key { flex-direction: row; flex-wrap: wrap; font-size: 11.5px; gap: .3em 1.1em; white-space: normal; }
   .nav .nav-dl { padding: .4em .5em; }
   .nav a { text-shadow: 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 18px var(--bg); }   /* legible over the hero art */
-  .hero h1 { font-size: 20px; line-height: 1.2; }
+  .hero h1 { font-size: 7.4vw; }
   .lede { white-space: normal; font-size: 13px; }
 
   .journey { flex-direction: column; padding-top: 2px; align-items: stretch; }
