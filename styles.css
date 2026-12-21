@@ -209,7 +209,7 @@ html.locked .gate {
 .ui { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 .phase__summary { grid-column: 1; grid-row: 2; width: var(--colw); min-height: var(--sumh, auto); padding: .9em .5em .4em; display: flex; flex-direction: column; transition: opacity .2s; }
-.tag { display: flex; align-items: center; gap: .5em; font-weight: 700; font-size: .86em; line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
+.tag { display: flex; align-items: center; gap: .5em; font-weight: 700; font-size: .94em; line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
 .tag b { display: grid; place-items: center; width: 1.65em; height: 1.65em; border-radius: 50%; background: var(--blue); color: #fff; font-size: .82em; }
 .plus {
   margin-left: auto; flex: none; display: grid; place-items: center; width: 2em; height: 2em; border-radius: 50%;
@@ -217,7 +217,7 @@ html.locked .gate {
 }
 .plus svg { width: 1.1em; height: 1.1em; }
 .journey:not(.has-active) .phase:hover .plus { background: var(--blue); border-color: var(--blue); color: #fff; }
-.phase__heading { margin: .7em 0 0; color: var(--blue); font-weight: 500; font-size: 1.14em; line-height: 1.04; }
+.phase__heading { margin: .65em 0 0; color: var(--blue); font-weight: 500; font-size: 1.4em; line-height: 1.06; }
 .phase__text { margin: .65em 0 0; font-size: .86em; line-height: 1.3; }
 .journey.compact .phase__text { display: none; }
 .phase__deep, .phase__close { display: none; }
