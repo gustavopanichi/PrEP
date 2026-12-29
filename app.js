@@ -5,6 +5,8 @@
   const journey = $("#journey");
   const EXPAND_MS = 900; // keep in sync with --xd in styles.css
   const isMobile = () => matchMedia("(max-width: 760px)").matches;
+  // phones and upright tablets: the phases stack as rows (same query as in styles.css)
+  const isStacked = () => matchMedia("(max-width: 760px), (max-width: 1200px) and (max-aspect-ratio: 1/1)").matches;
   const pad = n => String(n).padStart(2, "0");
   const arrowR = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const arrowL = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -197,13 +199,41 @@
     }
     el.style.fontSize = lo + "px";
   }
+  // very narrow cards: scale labels / headlines down rather than let the card edge cut them off
+  function fitWidth(list) {
+    [["--tagk", ".tag"], ["--headk", ".phase__heading"]].forEach(([v, sel]) => {
+      const k = Math.min(...list.map(c => { const el = $(sel, c); return el.clientWidth / el.scrollWidth; }));
+      if (k < 1) journey.style.setProperty(v, Math.max(.6, k * .98));
+    });
+  }
   const cardMax = () => Math.max(12, Math.min(16, innerWidth / 92));
+  function fitRows() {
+    journey.classList.remove("compact");
+    // 9:16 thumbnail sized from the measured row height
+    journey.style.setProperty("--mthumb", ($(".phase__media", cards[0]).clientHeight * 9 / 16) + "px");
+    // the text is centred in its row, so measure the text itself (overflow at the top isn't in scrollHeight)
+    const textH = c => {
+      const shown = [...$(".phase__summary", c).children].filter(n => n.offsetParent);
+      if (!shown.length) return 0;                                  // journey page not on screen
+      return shown[shown.length - 1].getBoundingClientRect().bottom - shown[0].getBoundingClientRect().top;
+    };
+    const fits = () => cards.every(c => textH(c) <= c.clientHeight - (isMobile() ? 6 : 16));
+    if (!isMobile()) {                         // tablets: keep the summary text while it stays readable
+      fit(journey, fits, 13, 17);
+      if (fits()) return;
+      journey.classList.add("compact");
+    }
+    fit(journey, fits, isMobile() ? 8.5 : 9.5, isMobile() ? 15 : 17);
+  }
   function fitCards() {
-    if (isMobile()) {
+    ["--tagk", "--headk"].forEach(v => journey.style.removeProperty(v));
+    if (isStacked()) {
       if (S.active > -1) return;
-      // 9:16 thumbnail sized from the measured row height
-      journey.style.setProperty("--mthumb", ($(".phase__media", cards[0]).clientHeight * 9 / 16) + "px");
-      return fit(journey, () => cards.every(c => $(".phase__summary", c).scrollHeight <= c.clientHeight - 8), 9.5, 15);
+      journey.classList.add("measuring");        // no transitions, or the text is measured at a mid-way width
+      fitRows();
+      void journey.offsetHeight;                 // settle before the transitions come back
+      journey.classList.remove("measuring");
+      return;
     }
     // Cards always fill the row width; each illustration is 9:16 at the card's
     // full width. Text shrinks to fit under it. If even the smallest text won't
@@ -223,6 +253,7 @@
     journey.classList.remove("compact");
     fit(journey, ok, 9.5, maxF);
     if (!ok()) { journey.classList.add("compact"); fit(journey, ok, 9.5, maxF); }
+    fitWidth(rest);
     // last resort on very short, wide windows: narrow the cards so nothing is cut off
     if (!ok()) { w = Math.max(80, (H - tallest()) * 9 / 16); journey.style.setProperty("--colw", w + "px"); }
     journey.style.setProperty("--rowoff", Math.max(0, (journey.clientWidth - (6 * (w + 16) + 5 * gap)) / 2) + "px");
@@ -232,7 +263,8 @@
   function fitPanel(panel, raw = false) {
     panel.classList.remove("scrolly");
     const ok = () => panel.scrollHeight <= panel.clientHeight + 1;
-    const min = isMobile() ? 11 : 9.5, max = isMobile() ? 14 : Math.max(12, Math.min(14.5, innerWidth / 100));
+    const tablet = isStacked() && !isMobile();
+    const min = isMobile() ? 11 : tablet ? 10 : 9.5, max = isMobile() ? 14 : tablet ? 16 : Math.max(12, Math.min(14.5, innerWidth / 100));
     const grid = $(".ins-grid", panel);
     if (grid) grid.style.gridTemplateColumns = "";                          // let the stylesheet decide 1 vs 2 columns
     if (grid && getComputedStyle(grid).gridTemplateColumns.split(" ").length > 1) balance(panel, grid, ok, min, max);
@@ -340,7 +372,9 @@
     // (measured last, because the "Next phase" button takes width from the tabs)
     const tl = $(".tablist", c);
     tl.classList.remove("tight");
+    next.classList.remove("short");
     if (tl.scrollWidth > tl.clientWidth + 1) tl.classList.add("tight");
+    if (tl.scrollWidth > tl.clientWidth + 1) next.classList.add("short");   // still too wide: arrow only
     tabs[k].scrollIntoView({ block: "nearest", inline: "nearest" });
   }
   function step(d) {
@@ -474,10 +508,14 @@
 
   route();
   fitCards();
-  document.fonts && document.fonts.ready.then(() => {
+  // re-measure once the web font is in
+  const refit = () => {
     fitCards();
+    cards.forEach(c => delete c.dataset.insightKey);
     const cur = S.active > -1 && $(".panel.is-current", cards[S.active]);
     if (cur) fitPanel(cur);
     if (document.body.dataset.view === "takeaways") fitTakeaways();
-  });
+    if (document.body.dataset.view === "learning") fitLearning();
+  };
+  document.fonts && document.fonts.ready.then(refit);
 })();

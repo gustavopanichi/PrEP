@@ -168,7 +168,7 @@ button { font: inherit; color: inherit; }
 .ui { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 .phase__summary { grid-column: 1; grid-row: 2; width: var(--colw); min-height: var(--sumh, auto); padding: .9em .5em .4em; display: flex; flex-direction: column; transition: opacity .2s; }
-.tag { display: flex; align-items: center; gap: .5em; font-weight: 700; font-size: .94em; line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
+.tag { display: flex; align-items: center; gap: .5em; font-weight: 700; font-size: calc(.94em * var(--tagk, 1)); line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
 .tag b { display: grid; place-items: center; width: 1.65em; height: 1.65em; border-radius: 50%; background: var(--blue); color: #fff; font-size: .82em; }
 .plus {
   margin-left: auto; flex: none; display: grid; place-items: center; width: 2em; height: 2em; border-radius: 50%;
@@ -176,7 +176,7 @@ button { font: inherit; color: inherit; }
 }
 .plus svg { width: 1.1em; height: 1.1em; }
 .journey:not(.has-active) .phase:hover .plus { background: var(--blue); border-color: var(--blue); color: #fff; }
-.phase__heading { margin: .65em 0 0; color: var(--blue); font-weight: 500; font-size: 1.4em; line-height: 1.06; }
+.phase__heading { margin: .65em 0 0; color: var(--blue); font-weight: 500; font-size: calc(1.4em * var(--headk, 1)); line-height: 1.06; }
 .phase__text { margin: .65em 0 0; font-size: .86em; line-height: 1.3; }
 .journey.compact .phase__text { display: none; }
 .phase__deep, .phase__close { display: none; }
@@ -233,9 +233,11 @@ button { font: inherit; color: inherit; }
 }
 .stepper button:hover:not(:disabled) { background: var(--ink); color: #fff; border-color: var(--ink); }
 .stepper button:disabled { opacity: .3; cursor: default; }
-.stepper .nx-lbl:empty { display: none; }
+.stepper .nx-lbl:empty, .stepper .short .nx-lbl { display: none; }
 .stepper svg { display: block; flex: none; }
 .stepper .next.is-phase { background: var(--blue); border-color: var(--blue); color: #fff; padding: 0 14px; }
+.stepper .next.is-phase.short { padding: 0; }
+.tabs:has(.short) .tab { padding-left: 8px; padding-right: 8px; }
 .stepper .next.is-phase:hover { background: var(--ink); border-color: var(--ink); }
 
 /* ---------- Panels ---------- */
@@ -369,13 +371,33 @@ button { font: inherit; color: inherit; }
   .hero h1 { font-size: 7.4vw; }
   .lede { white-space: normal; font-size: 13px; }
 
+  .phase__text { display: none; }
+  .tabs { padding-right: 0; }
+  .tablist { flex: 1 1 100%; }
+  .tab { padding: 6px 10px; font-size: 12px; }
+  .tab .lbl { display: none; }
+  .stepper { display: none; }
+  .happening { grid-template-columns: 1fr !important; }
+
+  .ta-hero { grid-template-columns: 1fr; gap: 10px; }
+  .ta-hero h1 { font-size: min(30px, 7.2vw); }
+  .ta-intro p:first-child { display: none; }
+  .ta-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 2px; }
+  .ta-card { flex: 0 0 84%; scroll-snap-align: start; padding: 1.2em 1.25em 1.1em; }
+  .ta-card .inner { overflow: visible; }
+}
+
+/* ==========================================================================
+   Phones and upright tablets — the six phases stack as rows
+   (keep this query in step with isStacked() in app.js)
+   ========================================================================== */
+@media (max-width: 760px), (max-width: 1200px) and (max-aspect-ratio: 1/1) {
   .journey { flex-direction: column; padding-top: 2px; align-items: stretch; }
   .phase, .phase.is-active, .journey.has-active .phase:not(.is-active) { flex: 1 1 0; }
   .journey.has-active .phase:not(.is-active) { flex: 0 0 var(--sliver); }
   .phase { grid-template-columns: var(--mthumb, 54px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); padding: 5px; border-radius: 12px; }
   .phase__media { grid-row: 1; height: 100%; border-radius: 8px; }
   .phase__summary { grid-column: 2; grid-row: 1; width: auto; min-height: 0; padding: .2em .4em .2em .9em; justify-content: center; }
-  .phase__text, .phase__more { display: none; }
   .phase__heading { margin-top: .45em; }
 
   /* opened card: the full 9:16 illustration fills the top of the card,
@@ -392,19 +414,17 @@ button { font: inherit; color: inherit; }
   .phase.is-active .phase__heading { font-size: 19px; }
   .phase.is-active .phase__deep { grid-column: 1; grid-row: 3; padding: 8px 0 0; }
   .phase.is-active .phase__close { top: 8px; right: 8px; width: 34px; height: 34px; }
-  .tabs { padding-right: 0; }
-  .tablist { flex: 1 1 100%; }
-  .tab { padding: 6px 10px; font-size: 12px; }
-  .tab .lbl { display: none; }
-  .stepper { display: none; }
-  .happening { grid-template-columns: 1fr !important; }
-
-  .ta-hero { grid-template-columns: 1fr; gap: 10px; }
-  .ta-hero h1 { font-size: min(30px, 7.2vw); }
-  .ta-intro p:first-child { display: none; }
-  .ta-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 2px; }
-  .ta-card { flex: 0 0 84%; scroll-snap-align: start; padding: 1.2em 1.25em 1.1em; }
-  .ta-card .inner { overflow: visible; }
+}
+/* upright tablets only: room for the summary text and larger type */
+@media (min-width: 761px) and (max-width: 1200px) and (max-aspect-ratio: 1/1) {
+  .phase { padding: 7px; }
+  .phase__summary { padding: .2em 1em .2em 1.3em; }
+  .phase__heading br { display: none; }
+  .phase__text { max-width: 62em; }
+  .phase.is-active { grid-template-rows: minmax(0, 33%) auto minmax(0, 1fr); }
+  .phase.is-active .phase__summary { padding: 14px 8px 0; }
+  .phase.is-active .phase__heading { font-size: 26px; }
+  .phase.is-active .phase__deep { padding: 10px 8px 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -416,7 +436,24 @@ button { font: inherit; color: inherit; }
   :root { --sliver: 46px; }
 }
 
-/* phones: collapsed rows keep their own height */
-@media (max-width: 760px) {
+/* landscape tablets and small windows: slimmer collapsed strips and tabs leave the open card more width */
+@media (min-width: 761px) and (max-width: 1100px) and (min-aspect-ratio: 1/1) {
+  :root { --sliver: 28px; }
+}
+
+.journey.measuring .phase, .journey.measuring .phase__media { transition: none; }
+
+/* small phones: tighter intro and rows, so labels and headlines keep their full height
+   (the "Particularly relevant" pill then shows in the opened card only) */
+@media (max-width: 760px) and (max-height: 740px) and (max-aspect-ratio: 1/1) {
+  .hero .intro { font-size: 11.5px; line-height: 1.36; }
+  .phase:not(.is-active) .phase__focus { display: none; }
+  .plus { width: 1.7em; height: 1.7em; }
+  .phase:not(.is-active) .phase__heading { margin-top: .2em; }
+}
+
+/* stacked rows: collapsed rows keep their own height */
+@media (max-width: 760px), (max-width: 1200px) and (max-aspect-ratio: 1/1) {
+  :root { --sliver: 22px; }
   .journey.has-active .phase:not(.is-active) .phase__media { grid-row: 1; height: 100%; }
 }
