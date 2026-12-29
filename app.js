@@ -325,11 +325,6 @@
 
     const tabs = $$(".tab", c);
     tabs.forEach((t, j) => { t.setAttribute("aria-selected", j === k); t.tabIndex = j === k ? 0 : -1; });
-    // too many tabs for the row (e.g. five insights): unselected insight tabs show just their number
-    const tl = $(".tablist", c);
-    tl.classList.remove("tight");
-    if (tl.scrollWidth > tl.clientWidth + 1) tl.classList.add("tight");
-    tabs[k].scrollIntoView({ block: "nearest", inline: "nearest" });
 
     const last = k === list.length - 1;
     const next = $(".stepper .next", c), prev = $(".stepper .prev", c);
@@ -340,6 +335,13 @@
     next.setAttribute("aria-label", last ? nextLabel : "Next section");
     prev.disabled = k === 0 && S.active === 0;
     prev.setAttribute("aria-label", k === 0 ? "Previous phase" : "Previous section");
+
+    // too many tabs for the row: unselected insight tabs show just their number
+    // (measured last, because the "Next phase" button takes width from the tabs)
+    const tl = $(".tablist", c);
+    tl.classList.remove("tight");
+    if (tl.scrollWidth > tl.clientWidth + 1) tl.classList.add("tight");
+    tabs[k].scrollIntoView({ block: "nearest", inline: "nearest" });
   }
   function step(d) {
     const n = P[S.active].insights.length + 1;

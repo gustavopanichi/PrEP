@@ -188,9 +188,9 @@ window.PHASES = [
           "For Black cis women, PrEP offers an especially meaningful form of security: something they can rely on regardless of what another person says or does. When personifying PrEP, women often imagined someone dependable “in their corner”: mature, consistent, reliable, and always there when needed. Notably, these descriptions were often in contrast with how they described their romantic relationships."
         ],
         blocks: [
-          { t: "quote", kind: "patient", label: "In her words…", items: [
-            { q: "[PrEP is like]…that one person in life who has you covered…", attr: "Black cis woman, oral PrEP" },
-            { q: "[PrEP is like]…my sister: calm, dependable, quietly looking out for me.", attr: "Black cis woman, oral PrEP" }
+          { t: "quote", kind: "patient", label: "In their words…", items: [
+            { q: "[PrEP is like]…my sister: calm, dependable, quietly looking out for me.", attr: "Black cis woman, oral PrEP" },
+            { q: "[PrEP is like]…a soldier or warrior that follows you everywhere.", attr: "MSM, oral PrEP" }
           ] },
           { t: "note", label: "Where experiences diverge", text: "When asked to personify PrEP, women often imagined a mature, reliable person beside them — someone consistently in their corner. MSM more frequently described a form of defense: a shield, armor, warrior, or force field standing between them and HIV. Both express protection, but the emotional relationships are different: one emphasizes dependable support, while the other emphasizes a protective barrier." },
           { t: "gilead", text: "Expand the emotional language of protection beyond defense. For many MSMs, PrEP means something standing between me and HIV. For women, it can represent something dependable beside them, allowing greater confidence and independence in the life they choose." }
@@ -277,20 +277,6 @@ window.PHASES = [
           { t: "quote", kind: "patient", label: "In their words…", items: [{ q: "We are taking care of each other by taking care of ourselves.", attr: "White MSM, oral PrEP" }] },
           { t: "gilead", text: "Allow protection to carry multiple meanings. Self-care, independence, community, security, and possibility can coexist without needing to become a single universal promise." }
         ]
-      },
-      {
-        title: "PrEP can embody different forms of reassurance.",
-        body: [
-          "When asked to personify PrEP, people drew on imagery that revealed the emotional role it plays in their lives. Beyond its functional role in preventing HIV, PrEP can come to embody the strength of a powerful defender or the dependability of someone who has their back."
-        ],
-        blocks: [
-          { t: "quote", kind: "patient", label: "In their words…", items: [
-            { q: "My sister: calm, dependable, quietly looking out for me.", attr: "Black cis woman, oral PrEP" },
-            { q: "A soldier or warrior that follows you everywhere.", attr: "MSM, oral PrEP" }
-          ] },
-          { t: "note", label: "Where experiences diverge", text: "MSM more often imagined PrEP as something standing between them and HIV, drawing on imagery of strength and defense. Black cis women more often imagined someone dependable standing beside them: mature, consistent, and reliable. Notably, these qualities often contrast with how women describe their romantic relationships." },
-          { t: "gilead", text: "Recognize that reassurance can take different forms across audiences. Expand the emotional language of PrEP beyond strength and defense to also convey dependability, consistency, and personal independence." }
-        ]
       }
     ]
   },
@@ -357,7 +343,7 @@ window.TAKEAWAYS = {
   ],
   heading: "Designing for the moments that matter across the PrEP journey",
   items: [
-    { phase: "before-relevance", tone: "bcw", title: "Make PrEP easier to see, explore, and ask about.", bullets: [
+    { phase: "before-relevance", title: "Make PrEP easier to see, explore, and ask about.", bullets: [
       "Make Black cis women unmistakably visible in the PrEP category as main characters, not extras, without relying on a risk narrative to explain their relevance.",
       "Create private, low-pressure pathways to explore PrEP through telehealth and routine, judgment-free HCP conversations."
     ] },
